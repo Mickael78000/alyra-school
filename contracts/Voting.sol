@@ -147,4 +147,22 @@ contract Voting is Ownable {
       return voters[_voter];
     }
 
+    function resetWorkflow() external onlyOwner {
+        require(workflowStatus == WorkflowStatus.VotesTallied, "Can only reset after tallying");
+        
+        // Reset workflow status
+        workflowStatus = WorkflowStatus.RegisteringVoters;
+        
+        // Clear proposals (optional - depends on your requirements)
+        delete proposals;
+        
+        // Reset winning proposal
+        winningProposalId = 0;
+        
+        // Optional: Reset all voters (if you want fresh voter list)
+        // Note: You'd need to track voter addresses in an array to do this
+        
+        emit WorkflowStatusChange(WorkflowStatus.VotesTallied, WorkflowStatus.RegisteringVoters);
+    }
+
 }

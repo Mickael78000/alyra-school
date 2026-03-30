@@ -6,6 +6,7 @@ import hardhatTypechain from "@nomicfoundation/hardhat-typechain";
 import hardhatMocha from "@nomicfoundation/hardhat-mocha";
 import hardhatEthersChaiMatchers from "@nomicfoundation/hardhat-ethers-chai-matchers";
 import hardhatNetworkHelpers from "@nomicfoundation/hardhat-network-helpers";
+import hardhatIgnition from "@nomicfoundation/hardhat-ignition";
 
 export default defineConfig({
   plugins: [
@@ -13,7 +14,8 @@ export default defineConfig({
     hardhatTypechain,
     hardhatMocha,
     hardhatEthersChaiMatchers,
-    hardhatNetworkHelpers
+    hardhatNetworkHelpers,
+    hardhatIgnition
   ],
   solidity: {
     profiles: {
